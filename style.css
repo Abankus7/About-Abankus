@@ -229,6 +229,16 @@ button:hover {
   background: var(--accent-dark);
 }
 
+#likeBtn {
+  margin: 0 0 18px;
+}
+
+#likeBtn.liked {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
 /* ===== Contact form ===== */
 form {
   display: flex;
@@ -263,6 +273,19 @@ textarea:focus {
 textarea {
   height: 120px;
   resize: vertical;
+}
+
+#formMsg {
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+.error {
+  color: #d64541;
+}
+
+.success {
+  color: var(--accent);
 }
 
 footer {
