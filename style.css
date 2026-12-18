@@ -72,6 +72,29 @@ header {
   text-decoration: none;
 }
 
+.header-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* small round buttons in the header */
+.header-buttons button {
+  width: auto;
+  height: auto;
+  margin-top: 0;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 999px;
+}
+
+.header-buttons button:hover {
+  background: #fff;
+  color: var(--accent-dark);
+}
+
 header h1 {
   font-size: 2.1rem;
   line-height: 1.2;
@@ -84,6 +107,16 @@ header p {
   line-height: 1.5;
   margin-bottom: 10px;
   opacity: 0.9;
+}
+
+/* 3. Nav as a Flexbox (hidden on phones until you press Menu) */
+nav {
+  display: none;
+  margin-top: 16px;
+}
+
+nav.open {
+  display: block;
 }
 
 nav ul {
@@ -109,11 +142,6 @@ nav a:hover,
 nav a.active {
   background: #fff;
   color: var(--accent-dark);
-}
-
-/* nav sits under the title */
-nav {
-  margin-top: 16px;
 }
 
 /* ===== Cards ===== */
@@ -244,6 +272,37 @@ footer {
   padding: 28px 20px 36px;
 }
 
+/* ===== Dark mode ===== */
+body.dark {
+  --page: #121619;
+  --card: #1c2329;
+  --text: #e6ecef;
+  --accent-soft: #263a3f;
+}
+
+body.dark h2,
+body.dark .skill-list li {
+  color: #fff;
+}
+
+body.dark section a,
+body.dark h3,
+body.dark .success,
+body.dark #likeBtn.liked {
+  color: #5cc6cf;
+  border-color: #5cc6cf;
+}
+
+body.dark input,
+body.dark textarea {
+  background: #263038;
+  border-color: #3d4a53;
+}
+
+body.dark footer {
+  color: #9aa8b2;
+}
+
 /* ===== Bigger screens ===== */
 @media (min-width: 768px) {
   section {
@@ -254,6 +313,15 @@ footer {
   header {
     padding-left: max(24px, calc((100% - 720px) / 2));
     padding-right: max(24px, calc((100% - 720px) / 2));
+  }
+
+  /* no need for the menu button, show the nav all the time */
+  #menuBtn {
+    display: none;
+  }
+
+  nav {
+    display: block;
   }
 
   nav ul {
